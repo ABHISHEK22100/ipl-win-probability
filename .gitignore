@@ -1,16 +1,50 @@
+# Virtual environments
 .venv/
+venv/
+env/
+ENV/
+
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 *.egg-info/
+*.egg
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+
+# Test and lint caches
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Raw Cricsheet downloads and intermediate tables
 data/raw/
 data/interim/
+*.zip
+
+# Local rebuild artefacts that are not required to open the dashboard
 artifacts/deliveries.parquet
 artifacts/matches_context.parquet
 artifacts/wpa_deliveries.parquet
 artifacts/balls_full.parquet
-*.zip
+
+# OS and editor
 .DS_Store
-.streamlit/secrets.toml
+Thumbs.db
+.idea/
+.vscode/
+*.swp

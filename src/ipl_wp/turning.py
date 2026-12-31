@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pandas as pd
 
+from ipl_wp.format import count_noun
+
 
 def _pct(value: float) -> str:
     return f"{value * 100:.0f}%"
@@ -30,7 +32,7 @@ def describe_ball(row: pd.Series, wp_before: float, wp_after: float) -> str:
         event = f"dot ball to {row['batter']}"
     else:
         runs = int(row["runs_total"])
-        event = f"{runs} run{'s' if runs != 1 else ''} from {row['batter']}"
+        event = f"{count_noun(runs, 'run')} from {row['batter']}"
 
     return (
         f"Over {label}: {event}, {batting} win probability {direction} "

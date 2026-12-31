@@ -45,7 +45,7 @@ def apply_page(title: str) -> None:
             padding: 0.9rem 1rem; min-height: 92px;
         }
         .metric-label { color: #6B645C; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-        .metric-value { color: #1F2428; font-size: 1.45rem; font-weight: 600; margin-top: 0.15rem; }
+        .metric-value { color: #1F2428; font-size: 1.2rem; font-weight: 600; margin-top: 0.15rem; line-height: 1.25; overflow-wrap: anywhere; }
         div[data-testid="stSidebar"] { background: #EFEBE4; }
         </style>
         """,

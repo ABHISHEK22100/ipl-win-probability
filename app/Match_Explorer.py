@@ -7,6 +7,7 @@ import time
 import streamlit as st
 
 from ipl_wp.explain import explain_row, label_feature
+from ipl_wp.format import count_noun
 from ipl_wp.teams import team_short
 from ui import (
     apply_page,
@@ -70,9 +71,9 @@ if match_balls.empty:
 winner = selected.winner if selected.winner else "No result"
 result_bits = []
 if selected.win_by_runs:
-    result_bits.append(f"won by {int(selected.win_by_runs)} runs")
+    result_bits.append(f"won by {count_noun(int(selected.win_by_runs), 'run')}")
 elif selected.win_by_wickets:
-    result_bits.append(f"won by {int(selected.win_by_wickets)} wickets")
+    result_bits.append(f"won by {count_noun(int(selected.win_by_wickets), 'wicket')}")
 elif selected.is_tie:
     result_bits.append("tied, decided by a super over")
 elif selected.is_no_result:
@@ -154,8 +155,7 @@ st.plotly_chart(
         str(selected.chase_team),
         upto_index=replay_i,
         turning=match_turning,
-    ),
-    use_container_width=True,
+    )
 )
 
 p_first = float(current.win_prob_bat_first)

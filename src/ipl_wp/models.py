@@ -6,7 +6,9 @@ The chase is a different problem, dominated by runs required and resources
 left. Separate models keep each feature set honest and make the interview
 explanation straightforward.
 
-Calibration uses isotonic regression fit on the validation season only.
+A forward calibration check on seasons before the test window decides whether
+a post-hoc map is used. In this build the deployed scores are the raw LightGBM
+probabilities.
 """
 
 from __future__ import annotations

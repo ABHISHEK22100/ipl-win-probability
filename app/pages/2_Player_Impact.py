@@ -79,6 +79,6 @@ shown["rank"] = shown.index + 1
 display = shown.loc[:, ["rank", "player", "wpa", "balls", "matches", "wpa_per_ball"]].copy()
 display["wpa"] = display["wpa"].map(lambda v: fmt_num(float(v), 2))
 display["wpa_per_ball"] = display["wpa_per_ball"].map(lambda v: fmt_num(float(v), 4))
-st.dataframe(display, use_container_width=True, hide_index=True, height=420)
+st.dataframe(display, hide_index=True, height=420)
 st.caption(f"{len(display)} players shown.")
 footer()

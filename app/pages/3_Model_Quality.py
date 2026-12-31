@@ -73,7 +73,7 @@ for key, label in labels.items():
         }
     )
 st.subheader("Comparison on the test seasons")
-st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+st.dataframe(pd.DataFrame(rows), hide_index=True)
 st.caption(
     "Log loss and Brier score are lower when probabilities are better. "
     "The deployed model is LightGBM. A forward calibration check on seasons through 2023 "
@@ -90,7 +90,7 @@ elif phase.startswith("innings"):
 else:
     points = reliability["by_phase"][phase]
 st.caption(f"Reliability · {phase}")
-st.plotly_chart(reliability_figure(points), use_container_width=True)
+st.plotly_chart(reliability_figure(points))
 
 if study:
     st.subheader("Calibration check before the test seasons")
@@ -111,7 +111,7 @@ if study:
             "isotonic": "Isotonic",
         }
     )
-    st.dataframe(fold, use_container_width=True, hide_index=True)
+    st.dataframe(fold, hide_index=True)
     means = study.get("mean_log_loss", {})
     if means:
         st.caption(
@@ -136,7 +136,7 @@ else:
     )
     fig.update_layout(template="ipl", height=480, showlegend=False)
     fig.update_traces(marker_color="#3D5A80")
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig)
     st.caption(
         "Mean absolute TreeSHAP value on a sample of held-out test balls. "
         "Larger values moved the model's log-odds more, on average."
