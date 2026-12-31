@@ -1,0 +1,83 @@
+{
+  "data": {
+    "matches": 1243,
+    "deliveries": 295732,
+    "seasons": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "season_min": 2008,
+    "season_max": 2026,
+    "eligible_matches": 1185,
+    "reduced_matches": 34,
+    "dl_matches": 23,
+    "ties": 16,
+    "no_results": 9,
+    "date_min": "2008-04-18",
+    "date_max": "2026-05-31",
+    "test_balls": 50069,
+    "test_matches": 208,
+    "train_matches": 906,
+    "val_matches": 71
+  },
+  "comparison": [
+    {
+      "model": "heuristic",
+      "n": 50069,
+      "log_loss": 0.5368448077591637,
+      "brier": 0.18225032553421294,
+      "log_loss_innings1": 0.6292674889187613,
+      "log_loss_innings2": 0.4366311046468484,
+      "brier_innings1": 0.22014890199919107,
+      "brier_innings2": 0.14115698521353667
+    },
+    {
+      "model": "logistic",
+      "n": 50069,
+      "log_loss": 0.5220818489806646,
+      "brier": 0.17552205237986296,
+      "log_loss_innings1": 0.6197052511972841,
+      "log_loss_innings2": 0.41622901584702493,
+      "brier_innings1": 0.21576063046509203,
+      "brier_innings2": 0.13189145362097693
+    },
+    {
+      "model": "lightgbm_raw",
+      "n": 50069,
+      "log_loss": 0.5213347206810246,
+      "brier": 0.17597440697002528,
+      "log_loss_innings1": 0.6262810797087044,
+      "log_loss_innings2": 0.40754162212162165,
+      "brier_innings1": 0.21855223829191625,
+      "brier_innings2": 0.129807361243554
+    },
+    {
+      "model": "lightgbm_calibrated",
+      "n": 50069,
+      "log_loss": 0.5213347206810246,
+      "brier": 0.17597440697002528,
+      "log_loss_innings1": 0.6262810797087044,
+      "log_loss_innings2": 0.40754162212162165,
+      "brier_innings1": 0.21855223829191625,
+      "brier_innings2": 0.129807361243554
+    }
+  ],
+  "n_matches_parsed": 1243
+}
